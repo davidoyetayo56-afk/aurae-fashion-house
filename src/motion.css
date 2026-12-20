@@ -102,3 +102,5 @@ button,.search-toggle,.menu-toggle{min-height:44px}
 .drawer.open{opacity:1;transform:translateX(0) scale(1)}
 @media(max-width:760px){.drawer{transform:translateY(105%) scale(.98);transform-origin:50% 100%;padding-bottom:calc(16px + env(safe-area-inset-bottom))}.drawer.open{transform:translateY(0) scale(1)}}
 .wear-indicator:active:before{transform:scaleX(1.08)}.wear-indicator:active:after{transform:translateY(-50%) scaleX(1.35)}.wear-indicator.worn:active:after{transform:translate(12px,-50%) scaleX(1.35)}
+
+.studio-product:active .wear-indicator:before{transform:scaleX(1.08)}.studio-product:active .wear-indicator:after{transform:translateY(-50%) scaleX(1.35)}.studio-product:active .wear-indicator.worn:after{transform:translate(12px,-50%) scaleX(1.35)}
