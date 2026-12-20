@@ -29,10 +29,11 @@ export function CartProvider({ children }) {
   });
   const setQty = (key, q) => setItems((c) => c.map((i) => i.key === key ? { ...i, qty: Math.max(1, q) } : i));
   const remove = (key) => setItems((c) => c.filter((i) => i.key !== key));
+  const clear = () => setItems([]);
   const v = useMemo(() => {
     const total = items.reduce((s, i) => s + i.product.price * i.qty, 0);
     const url = whatsappUrl(items.map((i) => ({ name: i.product.name, size: i.size, qty: i.qty, price: i.product.price })), total);
-    return { items, add, setQty, remove, total, count: items.reduce((s, i) => s + i.qty, 0), url };
+    return { items, add, setQty, remove, clear, total, count: items.reduce((s, i) => s + i.qty, 0), url };
   }, [items]);
   return <Ctx.Provider value={v}>{children}</Ctx.Provider>;
 }

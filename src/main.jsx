@@ -6,5 +6,6 @@ import "./rounded-2026.css";
 import "./refresh.css";
 import "./studio.css";
 import "./premium-fit.css";
+import "./motion.css";
 
 createRoot(document.getElementById("root")).render(<App />);

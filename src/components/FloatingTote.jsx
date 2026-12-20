@@ -72,6 +72,7 @@ export default function FloatingTote({ count, onOpen, buttonRef, flight, notice,
         top: flight.top,
         width: flight.width,
         height: flight.height,
+        backgroundImage: `url("${flight.image}")`,
         "--tote-flight-x": `${flight.dx}px`,
         "--tote-flight-y": `${flight.dy}px`
       }}
