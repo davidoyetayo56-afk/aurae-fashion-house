@@ -37,19 +37,23 @@ export default function InteractionLayer() {
       document.documentElement.style.setProperty("--scroll-velocity",Math.max(-2,Math.min(2,velocity)).toFixed(3));
       cancelAnimationFrame(raf); raf=requestAnimationFrame(()=>{document.documentElement.dataset.scrolled=y>8?"true":"false";});
     };
+    const hapticClick=(event)=>{const el=event.target.closest("button,[role=button]");if(!el)return; if(el.matches(".wear-indicator,.auto-rotate-switch,.hold-confirm,.clear-bag-confirm,.pill.primary,.studio-add")){try{if(navigator.vibrate)navigator.vibrate(10)}catch{}} if(el.matches(".pill.primary,.studio-add")){el.classList.remove("motion-progress");void el.offsetWidth;el.classList.add("motion-progress");window.setTimeout(()=>el.classList.remove("motion-progress"),820);}};
+    const initGlides=()=>{document.querySelectorAll(".studio-categories,.studio-size-row>div,.sizes,.preset-buttons,.navlinks").forEach(group=>{if(group.querySelector(".motion-glide-pill"))return;group.classList.add("motion-glide-group");const pill=document.createElement("span");pill.className="motion-glide-pill";pill.setAttribute("aria-hidden","true");group.appendChild(pill);const items=[...group.querySelectorAll("button,a")];const active=items.find(el=>el.classList.contains("active")||el.classList.contains("selected"));const place=el=>{if(!el)return;const a=group.getBoundingClientRect(),b=el.getBoundingClientRect();group.style.setProperty("--glide-x",(b.left-a.left+group.scrollLeft)+"px");group.style.setProperty("--glide-width",b.width+"px");};place(active);group.addEventListener("click",e=>{const item=e.target.closest("button,a");if(item&&group.contains(item))requestAnimationFrame(()=>place(item));});});};
     const loaded = (event) => {
       const img=event.target;
       if (!(img instanceof HTMLImageElement)) return;
       if (event.type==="load") img.classList.add("motion-image-loaded");
       else img.classList.add("motion-image-failed");
     };
+    initGlides();
+    document.addEventListener("click",hapticClick,true);
     document.addEventListener("pointermove",move,{passive:true});
     document.addEventListener("pointerout",leave,{passive:true});
     document.addEventListener("pointermove",pointerTilt,{passive:true});
     document.addEventListener("pointerout",tiltOut,{passive:true});
     document.addEventListener("load",loaded,true); document.addEventListener("error",loaded,true);
     window.addEventListener("scroll",scroll,{passive:true}); scroll();
-    return () => { cancelAnimationFrame(raf); document.removeEventListener("pointermove",move); document.removeEventListener("pointerout",leave); document.removeEventListener("pointermove",pointerTilt); document.removeEventListener("pointerout",tiltOut); document.removeEventListener("load",loaded,true); document.removeEventListener("error",loaded,true); window.removeEventListener("scroll",scroll); };
+    return () => { cancelAnimationFrame(raf); document.removeEventListener("click",hapticClick,true); document.removeEventListener("pointermove",move); document.removeEventListener("pointerout",leave); document.removeEventListener("pointermove",pointerTilt); document.removeEventListener("pointerout",tiltOut); document.removeEventListener("load",loaded,true); document.removeEventListener("error",loaded,true); window.removeEventListener("scroll",scroll); };
   }, []);
   return null;
 }
