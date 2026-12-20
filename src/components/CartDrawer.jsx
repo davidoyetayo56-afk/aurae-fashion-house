@@ -26,12 +26,12 @@ export default function CartDrawer({ open, onClose }) {
               <button type="button" aria-label={"Decrease " + item.product.name + " quantity"} onClick={() => item.qty <= 1 ? remove(item.key) : setQty(item.key,item.qty-1)}>−</button>
               <span>{item.qty}</span>
               <button type="button" aria-label={"Increase " + item.product.name + " quantity"} onClick={() => setQty(item.key,item.qty+1)}>+</button>
-              <HoldConfirmButton className="ghost" onConfirm={() => remove(item.key)}>Hold to remove</HoldConfirmButton>
+              <HoldConfirmButton className="ghost" onConfirm={() => remove(item.key)}>Remove</HoldConfirmButton>
             </div>
           </div>
         </div>)}
       </div>
-      <div className="cart-summary">{items.length>0&&<HoldConfirmButton className="clear-bag-confirm" onConfirm={clear}>Hold to clear bag</HoldConfirmButton>}
+      <div className="cart-summary">{items.length>0&&<HoldConfirmButton className="clear-bag-confirm" onConfirm={clear}>Clear bag</HoldConfirmButton>}
         <p>We'll confirm current pricing, stock and delivery with you on WhatsApp before you finalise your order.</p>
         <a className={"btn" + (items.length ? "" : " off")} href={items.length ? url : undefined} target="_blank" rel="noreferrer" aria-disabled={!items.length} onClick={(event) => { if (!items.length) event.preventDefault(); }}>SEND BAG TO WHATSAPP <span>↗</span></a>
         <button className="continue-shopping" type="button" onClick={onClose}>Continue exploring</button>
