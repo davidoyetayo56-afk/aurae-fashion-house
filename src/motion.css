@@ -11,14 +11,16 @@ button:active,a:active,[role=button]:active{transform:scale(.97)}
 .home-premium-cta,.pill.primary,.studio-add,.bag,.floating-tote{transform:translate3d(var(--mag-x,0),var(--mag-y,0),0);transition:transform .42s var(--spring-standard),filter .25s,opacity .25s}
 @media(hover:none){.home-premium-cta:active,.pill.primary:active,.studio-add:active,.bag:active,.floating-tote:active{transform:scale(.96)}}
 .collection-card,.home-premium-tile,.lookbook-grid figure{transform:perspective(900px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transition:transform .38s var(--spring-soft);transform-style:preserve-3d}
-.header{backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);border-bottom:1px solid rgba(241,238,232,.12);transition:opacity .35s}
-:root[data-scrolled=true] .header{opacity:calc(.82 + .18 * var(--scroll-depth,0));background:rgba(7,7,7,.94)}
+.header{backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);border-bottom:1px solid rgba(241,238,232,.12);opacity:calc(.78 + .22 * var(--scroll-depth,0));transition:opacity .35s}
+:root[data-scrolled=true] .header{background:rgba(7,7,7,.94)}
 main{animation:aurae-route-in 420ms ease both}
 @keyframes aurae-route-in{from{opacity:0;transform:translateY(10px);filter:blur(4px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
 .collection-image,.home-premium-tile,.lookbook-grid figure,.product-image{position:relative;isolation:isolate}
 .collection-image:before,.home-premium-tile:before,.lookbook-grid figure:before,.product-image:before{content:"";position:absolute;z-index:0;inset:0;background:#171613}
 
-.collection-image:after,.home-premium-tile:after,.lookbook-grid figure:after,.product-image:after{content:"";position:absolute;z-index:0;inset:0;background:linear-gradient(105deg,transparent 20%,rgba(216,208,197,.12) 42%,transparent 64%);transform:translateX(-100%);animation:aurae-shimmer 1.45s linear infinite;pointer-events:none}\n@keyframes aurae-shimmer{to{transform:translateX(100%)}}\n.collection-image img,.home-premium-tile img,.lookbook-grid figure img,.product-image img{position:relative;z-index:1;transition:opacity .55s ease,filter .65s ease,transform .65s ease;opacity:0;filter:blur(12px);transform:scale(1.04)}
+.collection-image:after,.home-premium-tile:after,.lookbook-grid figure:after,.product-image:after{content:"";position:absolute;z-index:0;inset:0;background:linear-gradient(105deg,transparent 20%,rgba(216,208,197,.12) 42%,transparent 64%);transform:translateX(-100%);animation:aurae-shimmer 1.45s linear infinite;pointer-events:none}
+@keyframes aurae-shimmer{to{transform:translateX(100%)}}
+.collection-image img,.home-premium-tile img,.lookbook-grid figure img,.product-image img{position:relative;z-index:1;transition:opacity .55s ease,filter .65s ease,transform .65s ease;opacity:0;filter:blur(12px);transform:scale(1.04)}
 .collection-image img.motion-image-loaded,.home-premium-tile img.motion-image-loaded,.lookbook-grid figure img.motion-image-loaded,.product-image img.motion-image-loaded{opacity:1;filter:blur(0);transform:scale(1)}
 .collection-image img.motion-image-failed,.home-premium-tile img.motion-image-failed,.lookbook-grid figure img.motion-image-failed,.product-image img.motion-image-failed{opacity:0}
 .collection-image:has(img.motion-image-failed):after,.home-premium-tile:has(img.motion-image-failed):after,.lookbook-grid figure:has(img.motion-image-failed):after,.product-image:has(img.motion-image-failed):after{content:"AURAÈ";position:absolute;inset:0;display:grid;place-items:center;color:#bcb2a3;font:18px Georgia,serif;letter-spacing:.2em;z-index:2}
