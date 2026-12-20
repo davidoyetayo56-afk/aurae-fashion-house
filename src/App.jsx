@@ -28,6 +28,12 @@ function AppShell() {
   const addWithFlight=(product,size)=>{add(product,size);const image=document.querySelector(".product-image img, .collection-image img, .home-premium-tile img");const from=image?.getBoundingClientRect(),to=toteRef.current?.getBoundingClientRect();if(from&&to){setFlight({id:Date.now(),left:from.left,top:from.top,width:Math.min(90,from.width),height:Math.min(110,from.height),dx:to.left-from.left,dy:to.top-from.top});window.setTimeout(()=>setFlight(null),720);}setToteNotice({product,size,qty:1});};
 
   useEffect(() => {
+    const escapeClose=(event)=>{if(event.key==="Escape"){setCartOpen(false);setMenuOpen(false);setSearchOpen(false);if(!searchQuery)setSearchQuery("");}};
+    window.addEventListener("keydown",escapeClose);
+    return () => window.removeEventListener("keydown",escapeClose);
+  }, [searchQuery]);
+
+  useEffect(() => {
     const update = () => {
       setRoute(routeFromHash());
       setMenuOpen(false);
@@ -109,6 +115,7 @@ function CatalogPage({ title, eyebrow, items }) {
 }
 
 function ProductPage({ product, onAdd }) {
+  const {has,toggle}=useWishlist();
   const [size,setSize] = useState(product.sizes[0] || "");
   const [added,setAdded] = useState(false);
   return <section className="product-page">
