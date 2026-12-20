@@ -82,3 +82,7 @@ main{animation:aurae-route-in 420ms ease both}
 .stage-controls .auto-rotate-switch{min-width:104px}
 .stage-canvas{position:relative}
 @media(max-width:760px){.header-tools{gap:5px}.header-search{min-width:40px}.search-toggle{width:44px;height:44px}.navlinks.open{transform-origin:var(--menu-origin,100% 0)}.drawer{transform-origin:50% 100%}}
+
+.wishlist-heart:after{content:"♥";position:absolute;inset:0;display:grid;place-items:center;color:#e6d8c7;transform:scaleY(0);transform-origin:bottom;transition:transform .42s var(--spring-standard);filter:drop-shadow(0 0 7px #e6d8c766);pointer-events:none}
+.wishlist-heart.active:after{transform:scaleY(1)}
+@media(hover:none){.collection-card,.home-premium-tile,.lookbook-grid figure{transform:skewY(var(--touch-skew,0deg));}}
