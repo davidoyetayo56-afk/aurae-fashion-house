@@ -72,7 +72,7 @@ main{animation:aurae-route-in 420ms ease both}
 
 /* Shared glide geometry and add-to-bag progress */
 .motion-glide-group{position:relative}
-.motion-glide-pill{position:absolute;left:0;top:0;z-index:0;height:100%;width:var(--glide-width,0);transform:translateX(var(--glide-x,0));border-radius:999px;background:#e6d8c7;transition:transform .48s var(--spring-standard),width .48s var(--spring-standard);pointer-events:none}
+.motion-glide-pill{position:absolute;left:0;top:0;z-index:0;height:100%;width:100%;transform:translateX(var(--glide-x,0)) scaleX(var(--glide-scale,0));transform-origin:left;border-radius:999px;background:#e6d8c7;transition:transform .48s var(--spring-standard);pointer-events:none}
 .motion-glide-group>button,.motion-glide-group>a{position:relative;z-index:1}
 .studio-categories button.active,.studio-size-row button.active,.sizes .size-option.selected,.preset-buttons button:hover,.navlinks a.active{background:transparent!important;color:#070707!important;border-color:transparent!important}
 .motion-progress{border-radius:50%!important;min-width:48px!important;width:48px!important;height:48px!important;padding:0!important;overflow:hidden;color:transparent!important;position:relative}
