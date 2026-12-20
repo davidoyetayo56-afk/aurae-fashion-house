@@ -104,3 +104,9 @@ button,.search-toggle,.menu-toggle{min-height:44px}
 .wear-indicator:active:before{transform:scaleX(1.08)}.wear-indicator:active:after{transform:translateY(-50%) scaleX(1.35)}.wear-indicator.worn:active:after{transform:translate(12px,-50%) scaleX(1.35)}
 
 .studio-product:active .wear-indicator:before{transform:scaleX(1.08)}.studio-product:active .wear-indicator:after{transform:translateY(-50%) scaleX(1.35)}.studio-product:active .wear-indicator.worn:after{transform:translate(12px,-50%) scaleX(1.35)}
+
+.studio-product-select{display:flex;align-items:center;gap:11px;flex:1;min-width:0;width:100%;padding:0;border:0;background:transparent;color:inherit;text-align:left;min-height:44px}
+.studio-product-select:active{transform:scale(.98)}
+.studio-heart{flex-shrink:0}
+@media(max-width:760px){.studio-product-select{flex-wrap:wrap}}
+@media(max-width:520px){.studio-product-select{flex-wrap:nowrap}}
