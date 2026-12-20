@@ -3,6 +3,8 @@ import ThreeDViewer from "./ThreeDViewer.jsx";
 import { products, presets } from "../data/products.js";
 import { useCart } from "../state/cart.jsx";
 import { WHATSAPP_NUMBER } from "../config.js";
+import { useWishlist } from "../state/wishlist.jsx";
+import { useState as useLocalState } from "react";
 
 const categories = ["All", ...new Set(products.map((item) => item.category))];
 const whatsapp = (message) => "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
@@ -10,6 +12,8 @@ const whatsapp = (message) => "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + en
 export default function StudioPage() {
   const viewer = useRef(null);
   const { add } = useCart();
+  const {has,toggle}=useWishlist();
+  const [autoRotate,setAutoRotate]=useLocalState(true);
   const [outfit, setOutfit] = useState(presets[0]?.outfit || {});
   const [selectedId, setSelectedId] = useState(products[0]?.id);
   const [category, setCategory] = useState("All");
@@ -62,11 +66,11 @@ export default function StudioPage() {
         <section className="studio-stage-column" aria-label="3D outfit preview">
           <div className="studio-stage">
             <div className="stage-topline"><span>VIRTUAL FITTING ROOM</span><span>DRAG TO ROTATE · PINCH TO ZOOM</span></div>
-            <div className="stage-canvas"><ThreeDViewer ref={viewer} outfit={outfit} /></div>
+            <div className="stage-canvas"><ThreeDViewer ref={viewer} outfit={outfit} autoRotate={autoRotate} /></div>
             <div className="stage-controls" aria-label="Model view controls">
               <button type="button" onClick={() => viewer.current?.front()}>FRONT</button>
               <button type="button" onClick={() => viewer.current?.back()}>BACK</button>
-              <button type="button" onClick={() => viewer.current?.reset()}>RESET VIEW</button>
+              <button type="button" onClick={() => viewer.current?.reset()}>RESET VIEW</button><button type="button" role="switch" aria-checked={autoRotate} aria-pressed={autoRotate} onClick={()=>setAutoRotate(v=>!v)} className={"auto-rotate-switch"+(autoRotate?" active":"")}>AUTO-ROTATE {autoRotate?"ON":"OFF"}</button>
             </div>
             <div className="stage-caption"><span>AURAÈ</span><small>COLLECTION 01 · DIGITAL SHOWROOM</small></div>
           </div>
@@ -90,7 +94,7 @@ export default function StudioPage() {
                 return <button key={product.id} type="button" className={"studio-product" + (selectedId === product.id ? " selected" : "")} onClick={() => chooseProduct(product)} aria-pressed={isWorn}>
                   <span className={"studio-swatch swatch-" + index} aria-hidden="true"><b>A</b></span>
                   <span className="studio-product-copy"><small>{product.category.toUpperCase()}</small><strong>{product.name}</strong><em>{product.tagline}</em></span>
-                  <span className={"wear-indicator" + (isWorn ? " worn" : "")}>{isWorn ? "ON MODEL ✓" : "TRY ON +"}</span>
+                  <span className={"wear-indicator" + (isWorn ? " worn" : "")} role="switch" aria-checked={isWorn} aria-pressed={isWorn}>{isWorn ? "ON MODEL ✓" : "TRY ON +"}</span><button className={"wishlist-heart studio-heart"+(has(product.id)?" active":"")} type="button" aria-label={has(product.id)?"Remove from wishlist":"Add to wishlist"} aria-pressed={has(product.id)} onClick={e=>{e.stopPropagation();toggle(product.id)}}>♡</button>
                 </button>;
               })}
             </div>
