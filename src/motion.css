@@ -88,3 +88,16 @@ main{animation:aurae-route-in 420ms ease both}
 .wishlist-heart:after{content:"♥";position:absolute;inset:0;display:grid;place-items:center;color:#e6d8c7;transform:scaleY(0);transform-origin:bottom;transition:transform .42s var(--spring-standard);filter:drop-shadow(0 0 7px #e6d8c766);pointer-events:none}
 .wishlist-heart.active:after{transform:scaleY(1)}
 @media(hover:none){.collection-card,.home-premium-tile,.lookbook-grid figure{transform:skewY(var(--touch-skew,0deg));}}
+
+/* Accessibility sizing and origin-aware overlays */
+button,.search-toggle,.menu-toggle{min-height:44px}
+.navlinks a{display:flex;align-items:center;min-height:44px}
+.studio-categories button,.studio-size-row button,.sizes .size-option,.stage-controls button{min-height:44px}
+.qty button,.look-line button{min-width:44px;min-height:44px}
+.menu-scrim{position:fixed;inset:0;z-index:4;width:100%;height:100%;border:0;background:transparent}
+.navlinks{z-index:6}
+.header-tools{z-index:8}
+.drawer{opacity:0;transform:translateX(105%) scale(.96)}
+.drawer.open{opacity:1;transform:translateX(0) scale(1)}
+@media(max-width:760px){.drawer{transform:translateY(105%) scale(.98);transform-origin:50% 100%;padding-bottom:calc(16px + env(safe-area-inset-bottom))}.drawer.open{transform:translateY(0) scale(1)}}
+.wear-indicator:active:after{transform:scaleX(1.35)}
