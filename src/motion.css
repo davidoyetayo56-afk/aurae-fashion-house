@@ -1,0 +1,40 @@
+:root{
+  --spring-standard:linear(0, .18 8%, .62 24%, 1.08 48%, .96 72%, 1);
+  --spring-fallback:cubic-bezier(.2,.85,.25,1.15);
+  --spring-soft:linear(0, .12 10%, .72 36%, 1.04 70%, 1);
+  --spring-soft-fallback:cubic-bezier(.22,.78,.25,1.08);
+  --motion-bg:#11100e;--motion-champagne:#e6d8c7;
+}
+@supports not (animation-timing-function:linear(0,1)){:root{--spring-standard:var(--spring-fallback);--spring-soft:var(--spring-soft-fallback)}}
+button,a,[role=button]{-webkit-tap-highlight-color:transparent}
+button:active,a:active,[role=button]:active{transform:scale(.97)}
+.home-premium-cta,.pill.primary,.studio-add,.bag,.floating-tote{transform:translate3d(var(--mag-x,0),var(--mag-y,0),0);transition:transform .42s var(--spring-standard),filter .25s,opacity .25s}
+@media(hover:none){.home-premium-cta:active,.pill.primary:active,.studio-add:active,.bag:active,.floating-tote:active{transform:scale(.96)}}
+.collection-card,.home-premium-tile,.lookbook-grid figure{transform:perspective(900px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transition:transform .38s var(--spring-soft);transform-style:preserve-3d}
+.header{backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);border-bottom:1px solid rgba(241,238,232,.12);transition:background .35s,opacity .35s}
+:root[data-scrolled=true] .header{background:rgba(7,7,7,.94)}
+main{animation:aurae-route-in 420ms ease both}
+@keyframes aurae-route-in{from{opacity:0;transform:translateY(10px);filter:blur(4px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+.collection-image,.home-premium-tile,.lookbook-grid figure,.product-image{position:relative;isolation:isolate}
+.collection-image:before,.home-premium-tile:before,.lookbook-grid figure:before,.product-image:before{content:"";position:absolute;z-index:0;inset:0;background:linear-gradient(105deg,#171613 20%,#28251f 38%,#171613 56%);background-size:220% 100%;animation:aurae-shimmer 1.45s linear infinite}
+@keyframes aurae-shimmer{to{background-position:-220% 0}}
+.collection-image img,.home-premium-tile img,.lookbook-grid figure img,.product-image img{position:relative;z-index:1;transition:opacity .55s ease,filter .65s ease,transform .65s ease;opacity:0;filter:blur(12px);transform:scale(1.04)}
+.collection-image img.motion-image-loaded,.home-premium-tile img.motion-image-loaded,.lookbook-grid figure img.motion-image-loaded,.product-image img.motion-image-loaded{opacity:1;filter:blur(0);transform:scale(1)}
+.collection-image img.motion-image-failed,.home-premium-tile img.motion-image-failed,.lookbook-grid figure img.motion-image-failed,.product-image img.motion-image-failed{opacity:0}
+.collection-image:has(img.motion-image-failed):after,.home-premium-tile:has(img.motion-image-failed):after,.lookbook-grid figure:has(img.motion-image-failed):after,.product-image:has(img.motion-image-failed):after{content:"AURAÈ";position:absolute;inset:0;display:grid;place-items:center;color:#bcb2a3;font:18px Georgia,serif;letter-spacing:.2em;z-index:2}
+.motion-glide-group{position:relative;display:flex;align-items:center;isolation:isolate}
+.motion-glide-pill{position:absolute;z-index:-1;left:0;top:0;height:100%;width:var(--glide-width,0);transform:translateX(var(--glide-x,0));border-radius:999px;background:#e6d8c7;transition:transform .48s var(--spring-standard),width .48s var(--spring-standard);pointer-events:none}
+.wear-indicator{display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:0 9px;border:1px solid #ffffff24;border-radius:30px;font-size:0!important}
+.wear-indicator:before{content:"";width:27px;height:15px;border-radius:20px;background:#393630;border:1px solid #ffffff35;transition:background .25s}
+.wear-indicator:after{content:"";position:absolute;width:9px;height:9px;margin-left:4px;border-radius:50%;background:#d8d0c5;transition:transform .38s var(--spring-standard)}
+.wear-indicator.worn:before{background:#e6d8c7}.wear-indicator.worn:after{transform:translateX(12px);background:#070707}
+.wear-indicator{position:relative}.wear-indicator.worn{color:#e6d8c7}
+.hold-confirm{position:relative;overflow:hidden;isolation:isolate;touch-action:pan-y}
+.hold-confirm:before{content:"";position:absolute;z-index:-1;inset:0;background:#e6d8c7;transform:scaleX(0);transform-origin:left;transition:transform 1.2s linear}
+.hold-confirm:active:before{transform:scaleX(1)}
+.drawer-scrim{transition:opacity .3s}.drawer{transform-origin:100% 0;transition:transform .45s var(--spring-standard),opacity .3s}
+.drawer.open{transform:translateX(0)}
+.floating-tote{touch-action:pan-y}
+@media(max-width:760px){.drawer{transform:translateY(105%);transform-origin:50% 100%;border-radius:24px 24px 0 0;padding-bottom:env(safe-area-inset-bottom)}.drawer.open{transform:translateY(0)}.drawer:before{content:"";display:block;width:42px;height:4px;margin:8px auto 16px;border-radius:4px;background:#b8afa2}.navlinks.open{transform-origin:top right;animation:aurae-menu-in .34s var(--spring-standard) both}}
+@keyframes aurae-menu-in{from{opacity:0;transform:scale(.92) translateY(-8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}main{animation:route-fade .2s ease both}@keyframes route-fade{from{opacity:0}to{opacity:1}}}
