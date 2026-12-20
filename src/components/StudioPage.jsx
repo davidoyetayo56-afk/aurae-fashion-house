@@ -94,7 +94,7 @@ export default function StudioPage() {
                 return <button key={product.id} type="button" className={"studio-product" + (selectedId === product.id ? " selected" : "")} onClick={() => chooseProduct(product)} aria-pressed={isWorn}>
                   <span className={"studio-swatch swatch-" + index} aria-hidden="true"><b>A</b></span>
                   <span className="studio-product-copy"><small>{product.category.toUpperCase()}</small><strong>{product.name}</strong><em>{product.tagline}</em></span>
-                  <span className={"wear-indicator" + (isWorn ? " worn" : "")} role="switch" aria-checked={isWorn} aria-pressed={isWorn}>{isWorn ? "ON MODEL ✓" : "TRY ON +"}</span><button className={"wishlist-heart studio-heart"+(has(product.id)?" active":"")} type="button" aria-label={has(product.id)?"Remove from wishlist":"Add to wishlist"} aria-pressed={has(product.id)} onClick={e=>{e.stopPropagation();toggle(product.id)}}>♡</button>
+                  <span className={"wear-indicator" + (isWorn ? " worn" : "")} role="switch" aria-checked={isWorn} aria-pressed={isWorn}>{isWorn ? "ON MODEL ✓" : "TRY ON +"}</span><span className={"wishlist-heart studio-heart"+(has(product.id)?" active":"")} role="button" tabIndex={0} aria-label={has(product.id)?"Remove from wishlist":"Add to wishlist"} aria-pressed={has(product.id)} onClick={e=>{e.stopPropagation();toggle(product.id)}} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();toggle(product.id)}}}>♡</span>
                 </button>;
               })}
             </div>
