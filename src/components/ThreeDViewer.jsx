@@ -1,6 +1,6 @@
 import { Suspense, useRef, forwardRef, useImperativeHandle } from "react";
 import { Canvas } from "@react-three/fiber";
-import { OrbitControls, ContactShadows, Environment, Lightformer } from "@react-three/drei";
+import { OrbitControls, ContactShadows, Environment, Lightformer, Html } from "@react-three/drei";
 import Mannequin from "./Mannequin.jsx";
 const ThreeDViewer = forwardRef(function ThreeDViewer({ outfit, autoRotate = true }, ref) {
   const c = useRef();
@@ -17,7 +17,7 @@ const ThreeDViewer = forwardRef(function ThreeDViewer({ outfit, autoRotate = tru
       <ambientLight intensity={0.25} />
       <spotLight position={[2.5, 5, 3]} angle={0.4} penumbra={1} intensity={60} castShadow />
       <pointLight position={[-2.5, 1.5, -2]} intensity={6} color="#c9a45c" />
-      <Suspense fallback={<group position={[0,-0.1,0]}><mesh position={[0,1.15,0]}><capsuleGeometry args={[0.22,0.95,6,12]} /><meshStandardMaterial color="#b8afa2" transparent opacity={0.28} /></mesh><mesh position={[0,1.95,0]}><sphereGeometry args={[0.17,16,12]} /><meshStandardMaterial color="#b8afa2" transparent opacity={0.28} /></mesh><mesh position={[-0.17,0.35,0]}><capsuleGeometry args={[0.09,0.55,4,8]} /><meshStandardMaterial color="#b8afa2" transparent opacity={0.22} /></mesh><mesh position={[0.17,0.35,0]}><capsuleGeometry args={[0.09,0.55,4,8]} /><meshStandardMaterial color="#b8afa2" transparent opacity={0.22} /></mesh></group>}>
+      <Suspense fallback={<group position={[0,-0.1,0]}><mesh position={[0,1.15,0]}><capsuleGeometry args={[0.22,0.95,6,12]} /><meshStandardMaterial color="#b8afa2" transparent opacity={0.28} /></mesh><mesh position={[0,1.95,0]}><sphereGeometry args={[0.17,16,12]} /><meshStandardMaterial color="#b8afa2" transparent opacity={0.28} /></mesh><mesh position={[-0.17,0.35,0]}><capsuleGeometry args={[0.09,0.55,4,8]} /><meshStandardMaterial color="#b8afa2" transparent opacity={0.22} /></mesh><mesh position={[0.17,0.35,0]}><capsuleGeometry args={[0.09,0.55,4,8]} /><meshStandardMaterial color="#b8afa2" transparent opacity={0.22} /></mesh><Html center><div className="studio-loading-label">Preparing the fitting room.</div></Html></group>}>
         <Environment resolution={256}><Lightformer form="rect" intensity={3} position={[0, 4, -3]} scale={[8, 2, 1]} /><Lightformer form="rect" intensity={1.5} position={[-4, 1, 2]} scale={[2, 6, 1]} color="#c9a45c" /></Environment>
         <group position={[0, -0.1, 0]}><Mannequin outfit={outfit} /></group>
         <ContactShadows position={[0, -0.1, 0]} opacity={0.7} scale={6} blur={2.4} far={2} />
