@@ -4,7 +4,7 @@ import { products, presets } from "../data/products.js";
 import { useCart } from "../state/cart.jsx";
 import { WHATSAPP_NUMBER } from "../config.js";
 import { useWishlist } from "../state/wishlist.jsx";
-import { useState as useLocalState } from "react";
+
 
 const categories = ["All", ...new Set(products.map((item) => item.category))];
 const whatsapp = (message) => "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
@@ -13,7 +13,7 @@ export default function StudioPage({ onAdd }) {
   const viewer = useRef(null);
 
   const {has,toggle}=useWishlist();
-  const [autoRotate,setAutoRotate]=useLocalState(true);
+  const [autoRotate,setAutoRotate]=useState(true);
   const [outfit, setOutfit] = useState(presets[0]?.outfit || {});
   const [selectedId, setSelectedId] = useState(products[0]?.id);
   const [category, setCategory] = useState("All");
@@ -91,7 +91,7 @@ export default function StudioPage({ onAdd }) {
             <div className="studio-products">
               {visibleProducts.map((product, index) => {
                 const isWorn = outfit[product.slot] === product.id;
-                return <button key={product.id} type="button" className={"studio-product" + (selectedId === product.id ? " selected" : "")} onClick={() => chooseProduct(product)} aria-pressed={isWorn}>
+                return <button key={product.id} type="button" data-product-id={product.id} className={"studio-product" + (selectedId === product.id ? " selected" : "")} onClick={() => chooseProduct(product)} aria-pressed={isWorn}>
                   <span className={"studio-swatch swatch-" + index} aria-hidden="true"><b>A</b></span>
                   <span className="studio-product-copy"><small>{product.category.toUpperCase()}</small><strong>{product.name}</strong><em>{product.tagline}</em></span>
                   <span className={"wear-indicator" + (isWorn ? " worn" : "")} role="switch" aria-checked={isWorn} aria-pressed={isWorn}>{isWorn ? "ON MODEL ✓" : "TRY ON +"}</span><span className={"wishlist-heart studio-heart"+(has(product.id)?" active":"")} role="button" tabIndex={0} aria-label={has(product.id)?"Remove from wishlist":"Add to wishlist"} aria-pressed={has(product.id)} onClick={e=>{e.stopPropagation();toggle(product.id)}} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();toggle(product.id)}}}>♡</span>
