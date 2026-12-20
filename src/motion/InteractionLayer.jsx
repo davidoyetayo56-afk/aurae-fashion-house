@@ -33,7 +33,7 @@ export default function InteractionLayer() {
     const scroll = () => {
       if (document.hidden) return;
       const now=performance.now(), y=window.scrollY; velocity=(y-lastY)/Math.max(1,now-lastTime); lastY=y; lastTime=now;
-      document.documentElement.style.setProperty("--scroll-depth",Math.min(1,Math.max(0,y/8)));
+      document.documentElement.style.setProperty("--scroll-depth",Math.min(1,Math.max(0,(y-8)/180)));
       document.documentElement.style.setProperty("--scroll-velocity",Math.max(-2,Math.min(2,velocity)).toFixed(3)); document.documentElement.style.setProperty("--touch-skew",(Math.max(-2,Math.min(2,velocity*1.4)))+"deg");
       cancelAnimationFrame(raf); raf=requestAnimationFrame(()=>{document.documentElement.dataset.scrolled=y>8?"true":"false";});
     };
