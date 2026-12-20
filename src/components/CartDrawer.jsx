@@ -1,7 +1,8 @@
 import { useCart } from "../state/cart.jsx";
+import { HoldConfirmButton } from "../motion/InteractionLayer.jsx";
 
 export default function CartDrawer({ open, onClose }) {
-  const { items, setQty, remove, url } = useCart();
+  const { items, setQty, remove, clear, url } = useCart();
   return <>
     <button className={"drawer-scrim" + (open ? " visible" : "")} type="button" aria-label="Close shopping bag" tabIndex={open ? 0 : -1} onClick={onClose}/>
     <aside className={"drawer" + (open ? " open" : "")} role="dialog" aria-modal={open} aria-hidden={!open} aria-label="Shopping bag">
@@ -20,12 +21,12 @@ export default function CartDrawer({ open, onClose }) {
               <button type="button" aria-label={"Decrease " + item.product.name + " quantity"} onClick={() => item.qty <= 1 ? remove(item.key) : setQty(item.key,item.qty-1)}>−</button>
               <span>{item.qty}</span>
               <button type="button" aria-label={"Increase " + item.product.name + " quantity"} onClick={() => setQty(item.key,item.qty+1)}>+</button>
-              <button className="ghost" type="button" onClick={() => remove(item.key)}>Remove</button>
+              <HoldConfirmButton className="ghost" onConfirm={() => remove(item.key)}>Hold to remove</HoldConfirmButton>
             </div>
           </div>
         </div>)}
       </div>
-      <div className="cart-summary">
+      <div className="cart-summary">{items.length>0&&<HoldConfirmButton className="clear-bag-confirm" onConfirm={clear}>Hold to clear bag</HoldConfirmButton>}
         <p>We'll confirm current pricing, stock and delivery with you on WhatsApp before you finalise your order.</p>
         <a className={"btn" + (items.length ? "" : " off")} href={items.length ? url : undefined} target="_blank" rel="noreferrer" aria-disabled={!items.length} onClick={(event) => { if (!items.length) event.preventDefault(); }}>SEND BAG TO WHATSAPP <span>↗</span></a>
         <button className="continue-shopping" type="button" onClick={onClose}>Continue exploring</button>
