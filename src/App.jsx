@@ -55,18 +55,18 @@ function AppShell() {
     <div className="topline"><span>INDEPENDENT STREETWEAR</span><i /><span>DREAMS · FAITH · YOU</span></div>
     <header className="header">
       <a className="wordmark" href="#/" aria-label="AURAÈ home">AURAÈ<span>✳</span></a>
-      <button className="menu-toggle glass" type="button" onClick={() => setMenuOpen((v) => !v)} aria-expanded={menuOpen} aria-label="Toggle navigation">{menuOpen ? "×" : "☰"}</button>
+      <button className="menu-toggle glass" type="button" onClick={(e) => {const r=e.currentTarget.getBoundingClientRect();document.querySelector(".navlinks")?.style.setProperty("--menu-origin",`${r.right}px ${r.top}px`);setMenuOpen((v) => !v)}} aria-expanded={menuOpen} aria-label="Toggle navigation">{menuOpen ? "×" : "☰"}</button>
       <nav className={"navlinks" + (menuOpen ? " open" : "")} aria-label="Main navigation">
         {links.map(([page,label]) => <a key={page} className={route.page === page ? "active" : ""} href={"#/" + page}>{label}</a>)}
       </nav>
-      <div className="header-tools"><div className={"header-search"+(searchOpen?" expanded":"")}><button type="button" className="search-toggle" aria-label="Search products" onClick={()=>setSearchOpen(v=>!v)}>⌕</button>{searchOpen&&<input autoFocus value={searchQuery} onChange={e=>setSearchQuery(e.target.value)} onKeyDown={e=>{if(e.key==="Escape"){setSearchOpen(false);setSearchQuery("");}}} onBlur={()=>{if(!searchQuery)setSearchOpen(false)}} placeholder="Search pieces…" aria-label="Search pieces"/>}{searchOpen&&searchResults.length>0&&<div className="search-results">{searchResults.map(p=><a key={p.id} href={"#/product/"+p.id}><img src={p.image} alt=""/><span><strong>{p.name}</strong><small>{p.category} · {p.tagline}</small></span></a>)}</div>}</div><button className="bag glass" type="button" onClick={() => setCartOpen(true)} aria-label={"Open bag with " + count + " items"}>BAG <span>{String(count).padStart(2,"0")}</span> ↗</button></div>
+      <div className="header-tools"><div className={"header-search"+(searchOpen?" expanded":"")}><button type="button" className="search-toggle" aria-label="Search products" onClick={()=>setSearchOpen(v=>!v)}>⌕</button>{searchOpen&&<input autoFocus value={searchQuery} onChange={e=>setSearchQuery(e.target.value)} onKeyDown={e=>{if(e.key==="Escape"){setSearchOpen(false);setSearchQuery("");}}} onBlur={()=>{if(!searchQuery)setSearchOpen(false)}} placeholder="Search pieces…" aria-label="Search pieces"/>}{searchOpen&&searchResults.length>0&&<div className="search-results">{searchResults.map(p=><a key={p.id} href={"#/product/"+p.id}><img src={p.image} alt=""/><span><strong>{p.name}</strong><small>{p.category} · {p.tagline}</small></span></a>)}</div>}</div><button className="bag glass" type="button" onClick={(e) => {const r=e.currentTarget.getBoundingClientRect();document.querySelector(".drawer")?.style.setProperty("transform-origin",`${r.left+r.width/2}px ${r.top+r.height/2}px`);setCartOpen(true)}} aria-label={"Open bag with " + count + " items"}>BAG <span>{String(count).padStart(2,"0")}</span> ↗</button></div>
     </header>
 
     <main key={route.page + route.id}>
       {route.page === "home" && <HomePage />}
       {route.page === "shop" && <CatalogPage title="THE PIECES." eyebrow="AURAÈ / COLLECTION 01" items={products} />}
       {route.page === "collections" && <CatalogPage title="THE NEW DROP." eyebrow="AURAÈ / THE COLLECTION" items={products} />}
-      {route.page === "studio" && <StudioPage />}
+      {route.page === "studio" && <StudioPage onAdd={addWithFlight} />}
       {route.page === "product" && selected && <ProductPage product={selected} onAdd={addWithFlight} />}
       {route.page === "lookbook" && <LookbookPage />}
       {route.page === "about" && <AboutPage />}
@@ -102,6 +102,7 @@ function HomePage() {
 }
 
 function CatalogPage({ title, eyebrow, items }) {
+  const {has,toggle}=useWishlist();
   return <section className="catalog">
     <p className="eyebrow">{eyebrow}</p><h1>{title}</h1>
     <p className="intro">The AURAÈ first drop. Six pieces, made to stand out. Tap any piece to see the details or try it in the 3D Studio.</p>
