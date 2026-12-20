@@ -66,3 +66,19 @@ main{animation:aurae-route-in 420ms ease both}
 @keyframes menu-item-in{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:760px){.header-search input{position:absolute;right:0;top:0;width:min(220px,64vw);height:44px;z-index:2}.header-search.expanded{position:static}.header-search.expanded input{position:fixed;top:calc(env(safe-area-inset-top) + 12px);left:5vw;right:5vw;width:90vw;z-index:20}.header-search.expanded .search-results{position:fixed;top:calc(env(safe-area-inset-top) + 62px);left:5vw;right:5vw;width:90vw}.drawer{max-height:88dvh;overflow:auto}.drawer-scrim{touch-action:pan-y}}
 @media(min-width:761px){.header-search.expanded input{animation:search-expand .25s var(--spring-standard) both}@keyframes search-expand{from{width:0;opacity:0}to{width:190px;opacity:1}}}
+
+/* Shared glide geometry and add-to-bag progress */
+.motion-glide-group{position:relative}
+.motion-glide-pill{position:absolute;left:0;top:0;z-index:0;height:100%;width:var(--glide-width,0);transform:translateX(var(--glide-x,0));border-radius:999px;background:#e6d8c7;transition:transform .48s var(--spring-standard),width .48s var(--spring-standard);pointer-events:none}
+.motion-glide-group>button,.motion-glide-group>a{position:relative;z-index:1}
+.studio-categories button.active,.studio-size-row button.active,.sizes .size-option.selected,.preset-buttons button:hover,.navlinks a.active{background:transparent!important;color:#070707!important;border-color:transparent!important}
+.motion-progress{border-radius:50%!important;min-width:48px!important;width:48px!important;height:48px!important;padding:0!important;overflow:hidden;color:transparent!important;position:relative}
+.motion-progress:after{content:"";position:absolute;inset:5px;border:2px solid transparent;border-top-color:#070707;border-right-color:#070707;border-radius:50%;animation:progress-ring .6s linear}
+.motion-progress:before{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#070707;font-size:18px;animation:progress-check .2s .6s both}
+@keyframes progress-ring{to{transform:rotate(360deg)}}@keyframes progress-check{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+.studio-loading-label{padding:8px 12px;border:1px solid #ffffff20;border-radius:24px;background:#070707aa;color:#d8d0c5;font:10px/1.4 Arial,sans-serif;letter-spacing:.08em;white-space:nowrap}
+.navlinks.open{transform-origin:var(--menu-origin,100% 0)}
+.drawer{transform-origin:var(--drawer-origin,100% 0)}
+.stage-controls .auto-rotate-switch{min-width:104px}
+.stage-canvas{position:relative}
+@media(max-width:760px){.header-tools{gap:5px}.header-search{min-width:40px}.search-toggle{width:44px;height:44px}.navlinks.open{transform-origin:var(--menu-origin,100% 0)}.drawer{transform-origin:50% 100%}}
