@@ -11,20 +11,20 @@ button:active,a:active,[role=button]:active{transform:scale(.97)}
 .home-premium-cta,.pill.primary,.studio-add,.bag,.floating-tote{transform:translate3d(var(--mag-x,0),var(--mag-y,0),0);transition:transform .42s var(--spring-standard),filter .25s,opacity .25s}
 @media(hover:none){.home-premium-cta:active,.pill.primary:active,.studio-add:active,.bag:active,.floating-tote:active{transform:scale(.96)}}
 .collection-card,.home-premium-tile,.lookbook-grid figure{transform:perspective(900px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transition:transform .38s var(--spring-soft);transform-style:preserve-3d}
-.header{backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);border-bottom:1px solid rgba(241,238,232,.12);transition:background .35s,opacity .35s}
-:root[data-scrolled=true] .header{background:rgba(7,7,7,.94)}
+.header{backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);border-bottom:1px solid rgba(241,238,232,.12);transition:opacity .35s}
+:root[data-scrolled=true] .header{opacity:calc(.82 + .18 * var(--scroll-depth,0));background:rgba(7,7,7,.94)}
 main{animation:aurae-route-in 420ms ease both}
 @keyframes aurae-route-in{from{opacity:0;transform:translateY(10px);filter:blur(4px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
 .collection-image,.home-premium-tile,.lookbook-grid figure,.product-image{position:relative;isolation:isolate}
-.collection-image:before,.home-premium-tile:before,.lookbook-grid figure:before,.product-image:before{content:"";position:absolute;z-index:0;inset:0;background:linear-gradient(105deg,#171613 20%,#28251f 38%,#171613 56%);background-size:220% 100%;animation:aurae-shimmer 1.45s linear infinite}
-@keyframes aurae-shimmer{to{background-position:-220% 0}}
-.collection-image img,.home-premium-tile img,.lookbook-grid figure img,.product-image img{position:relative;z-index:1;transition:opacity .55s ease,filter .65s ease,transform .65s ease;opacity:0;filter:blur(12px);transform:scale(1.04)}
+.collection-image:before,.home-premium-tile:before,.lookbook-grid figure:before,.product-image:before{content:"";position:absolute;z-index:0;inset:0;background:#171613}
+
+.collection-image:after,.home-premium-tile:after,.lookbook-grid figure:after,.product-image:after{content:"";position:absolute;z-index:0;inset:0;background:linear-gradient(105deg,transparent 20%,rgba(216,208,197,.12) 42%,transparent 64%);transform:translateX(-100%);animation:aurae-shimmer 1.45s linear infinite;pointer-events:none}\n@keyframes aurae-shimmer{to{transform:translateX(100%)}}\n.collection-image img,.home-premium-tile img,.lookbook-grid figure img,.product-image img{position:relative;z-index:1;transition:opacity .55s ease,filter .65s ease,transform .65s ease;opacity:0;filter:blur(12px);transform:scale(1.04)}
 .collection-image img.motion-image-loaded,.home-premium-tile img.motion-image-loaded,.lookbook-grid figure img.motion-image-loaded,.product-image img.motion-image-loaded{opacity:1;filter:blur(0);transform:scale(1)}
 .collection-image img.motion-image-failed,.home-premium-tile img.motion-image-failed,.lookbook-grid figure img.motion-image-failed,.product-image img.motion-image-failed{opacity:0}
 .collection-image:has(img.motion-image-failed):after,.home-premium-tile:has(img.motion-image-failed):after,.lookbook-grid figure:has(img.motion-image-failed):after,.product-image:has(img.motion-image-failed):after{content:"AURAÈ";position:absolute;inset:0;display:grid;place-items:center;color:#bcb2a3;font:18px Georgia,serif;letter-spacing:.2em;z-index:2}
 .motion-glide-group{position:relative;display:flex;align-items:center;isolation:isolate}
 .motion-glide-pill{position:absolute;z-index:-1;left:0;top:0;height:100%;width:var(--glide-width,0);transform:translateX(var(--glide-x,0));border-radius:999px;background:#e6d8c7;transition:transform .48s var(--spring-standard),width .48s var(--spring-standard);pointer-events:none}
-.wear-indicator{display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:0 9px;border:1px solid #ffffff24;border-radius:30px;font-size:0!important}
+.wear-indicator{display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:0 9px;border:1px solid #ffffff24;border-radius:30px;font-size:7px!important;letter-spacing:.08em}
 .wear-indicator:before{content:"";width:27px;height:15px;border-radius:20px;background:#393630;border:1px solid #ffffff35;transition:background .25s}
 .wear-indicator:after{content:"";position:absolute;width:9px;height:9px;margin-left:4px;border-radius:50%;background:#d8d0c5;transition:transform .38s var(--spring-standard)}
 .wear-indicator.worn:before{background:#e6d8c7}.wear-indicator.worn:after{transform:translateX(12px);background:#070707}
