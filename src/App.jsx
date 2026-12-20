@@ -25,7 +25,7 @@ function AppShell() {
   const { count, add } = useCart();
   const selected = products.find((product) => product.id === route.id);
   const searchResults=searchQuery.trim()?products.filter(p=>(p.name+" "+p.category+" "+p.tagline).toLowerCase().includes(searchQuery.toLowerCase())).slice(0,5):[];
-  const addWithFlight=(product,size)=>{add(product,size);const image=document.querySelector(".product-image img, .collection-image img, .home-premium-tile img");const from=image?.getBoundingClientRect(),to=toteRef.current?.getBoundingClientRect();if(from&&to){setFlight({id:Date.now(),left:from.left,top:from.top,width:Math.min(90,from.width),height:Math.min(110,from.height),dx:to.left-from.left,dy:to.top-from.top});window.setTimeout(()=>setFlight(null),720);}setToteNotice({product,size,qty:1});};
+  const addWithFlight=(product,size)=>{add(product,size);const image=document.querySelector(".product-image img, .collection-image img, .home-premium-tile img")||document.querySelector(`[data-product-id="${product.id}"]`);const from=image?.getBoundingClientRect(),to=toteRef.current?.getBoundingClientRect();if(from&&to){setFlight({id:Date.now(),image:product.image,left:from.left,top:from.top,width:Math.min(90,from.width),height:Math.min(110,from.height),dx:to.left-from.left,dy:to.top-from.top});window.setTimeout(()=>setFlight(null),720);}setToteNotice({product,size,qty:1});};
 
   useEffect(() => {
     const escapeClose=(event)=>{if(event.key==="Escape"){setCartOpen(false);setMenuOpen(false);setSearchOpen(false);if(!searchQuery)setSearchQuery("");}};
@@ -90,7 +90,7 @@ function HomePage() {
       <a className="home-premium-cta" href="#/shop">EXPLORE THE COLLECTION <span>↗</span></a>
     </div>
     <div className="home-premium-tiles">
-      {products.slice(0,4).map((p,i) => <a className="home-premium-tile" key={p.id} href={"#/product/"+p.id}>
+      {products.slice(0,4).map((p,i) => <a className="home-premium-tile" data-product-id={p.id} key={p.id} href={"#/product/"+p.id}>
         <img src={p.image} alt={p.name} loading={i===0?"eager":"lazy"} onLoad={e=>e.currentTarget.classList.add("motion-image-loaded")} onError={(event) => { event.currentTarget.classList.add("motion-image-failed");event.currentTarget.style.display = "none"; }} />
         <span className="home-premium-tile-shade" />
         <span className="home-premium-tile-number">0{i+1} / AURAÈ</span>
@@ -106,7 +106,7 @@ function CatalogPage({ title, eyebrow, items }) {
   return <section className="catalog">
     <p className="eyebrow">{eyebrow}</p><h1>{title}</h1>
     <p className="intro">The AURAÈ first drop. Six pieces, made to stand out. Tap any piece to see the details or try it in the 3D Studio.</p>
-    <div className="collection-grid">{items.map((p,i) => <a className="collection-card" key={p.id} href={"#/product/"+p.id}>
+    <div className="collection-grid">{items.map((p,i) => <a className="collection-card" data-product-id={p.id} key={p.id} href={"#/product/"+p.id}>
       <div className="collection-image"><img src={p.image} alt={p.name} loading="lazy" onLoad={e=>e.currentTarget.classList.add("motion-image-loaded")} onError={(event) => { event.currentTarget.classList.add("motion-image-failed");event.currentTarget.style.display = "none"; }} /><button className={"wishlist-heart"+(has(p.id)?" active":"")} type="button" aria-label={has(p.id)?"Remove from wishlist":"Add to wishlist"} aria-pressed={has(p.id)} onClick={e=>{e.preventDefault();e.stopPropagation();toggle(p.id)}}>♡</button><span>VIEW PIECE ↗</span></div>
       <small className="collection-desc">{String(i+1).padStart(2,"0")} / {p.category.toUpperCase()}</small>
       <h2>{p.name}</h2>
