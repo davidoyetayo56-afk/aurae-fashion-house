@@ -25,9 +25,9 @@ main{animation:aurae-route-in 420ms ease both}
 .collection-image img.motion-image-failed,.home-premium-tile img.motion-image-failed,.lookbook-grid figure img.motion-image-failed,.product-image img.motion-image-failed{opacity:0}
 .collection-image:has(img.motion-image-failed):after,.home-premium-tile:has(img.motion-image-failed):after,.lookbook-grid figure:has(img.motion-image-failed):after,.product-image:has(img.motion-image-failed):after{content:"AURAÈ";position:absolute;inset:0;display:grid;place-items:center;color:#bcb2a3;font:18px Georgia,serif;letter-spacing:.2em;z-index:2}
 .motion-glide-group{position:relative;display:flex;align-items:center;isolation:isolate}
-.motion-glide-pill{position:absolute;z-index:-1;left:0;top:0;height:100%;width:var(--glide-width,0);transform:translateX(var(--glide-x,0));border-radius:999px;background:#e6d8c7;transition:transform .48s var(--spring-standard),width .48s var(--spring-standard);pointer-events:none}
+.motion-glide-pill{position:absolute;z-index:-1;left:0;top:0;height:100%;width:var(--glide-width,0);transform:translateX(var(--glide-x,0));border-radius:999px;background:#e6d8c7;transition:transform .48s var(--spring-standard);pointer-events:none}
 .wear-indicator{display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:0 9px;border:1px solid #ffffff24;border-radius:30px;font-size:7px!important;letter-spacing:.08em}
-.wear-indicator:before{content:"";width:27px;height:15px;border-radius:20px;background:#393630;border:1px solid #ffffff35;transition:background .25s}
+.wear-indicator:before{content:"";width:27px;height:15px;border-radius:20px;background:#393630;border:1px solid #ffffff35;transition:none}
 .wear-indicator:after{content:"";position:absolute;width:9px;height:9px;margin-left:4px;border-radius:50%;background:#d8d0c5;transition:transform .38s var(--spring-standard)}
 .wear-indicator.worn:before{background:#e6d8c7}.wear-indicator.worn:after{transform:translateX(12px);background:#070707}
 .wear-indicator{position:relative}.wear-indicator.worn{color:#e6d8c7}
@@ -45,12 +45,12 @@ main{animation:aurae-route-in 420ms ease both}
 .header-tools{display:flex;align-items:center;gap:10px;position:relative;z-index:8}
 .header-search{display:flex;align-items:center;position:relative;min-width:42px}
 .search-toggle{width:44px;height:44px;border:1px solid #ffffff24;border-radius:50%;background:#ffffff08;color:#f1eee8;font-size:25px}
-.header-search input{width:190px;height:42px;border:1px solid #ffffff2c;border-radius:24px;padding:0 14px;background:#11100eef;color:#f1eee8;outline:none}
+.header-search input{width:190px;height:42px;border:1px solid #ffffff2c;border-radius:24px;padding:0 14px;background:#11100eef;color:#f1eee8;outline:none;transform:scaleX(0);transform-origin:right;opacity:0;transition:transform .25s var(--spring-standard),opacity .25s}
 .search-results{position:absolute;top:calc(100% + 10px);right:0;width:min(340px,88vw);padding:8px;border:1px solid #ffffff24;border-radius:16px;background:rgba(18,17,15,.92);backdrop-filter:blur(24px);box-shadow:0 18px 55px #0009}
 .search-results a{display:flex;align-items:center;gap:11px;padding:8px;border-radius:10px;color:#f1eee8;text-decoration:none}
 .search-results a:hover{background:#ffffff12}.search-results img{width:48px;height:56px;object-fit:cover;border-radius:7px}
 .search-results span{display:flex;flex-direction:column;gap:4px}.search-results strong{font-size:11px}.search-results small{font-size:9px;color:#aaa196}
-.wishlist-heart{display:grid;place-items:center;width:44px;height:44px;flex:0 0 44px;border:1px solid #ffffff35;border-radius:50%;background:#090909b8;color:#f1eee8;font-size:24px;line-height:1;cursor:pointer;position:relative;z-index:3;transition:color .3s,transform .4s var(--spring-standard)}
+.wishlist-heart{display:grid;place-items:center;width:44px;height:44px;flex:0 0 44px;border:1px solid #ffffff35;border-radius:50%;background:#090909b8;color:#f1eee8;font-size:24px;line-height:1;cursor:pointer;position:relative;z-index:3;transition:transform .4s var(--spring-standard)}
 .wishlist-heart.active{color:#e6d8c7;text-shadow:0 0 14px #e6d8c755}
 .wishlist-heart.active:before{content:"";position:absolute;inset:7px;border-radius:50%;background:#e6d8c7;opacity:.16;transform:scale(.8);animation:heart-liquid .45s var(--spring-standard) both}
 @keyframes heart-liquid{to{transform:scale(1.1);opacity:.3}}
@@ -66,8 +66,8 @@ main{animation:aurae-route-in 420ms ease both}
 .home-premium-tile img{width:100%;height:100%;object-fit:cover}
 .navlinks.open a:nth-child(1){animation:menu-item-in .3s .04s both}.navlinks.open a:nth-child(2){animation:menu-item-in .3s .08s both}.navlinks.open a:nth-child(3){animation:menu-item-in .3s .12s both}.navlinks.open a:nth-child(4){animation:menu-item-in .3s .16s both}.navlinks.open a:nth-child(5){animation:menu-item-in .3s .20s both}
 @keyframes menu-item-in{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:760px){.header-search input{position:absolute;right:0;top:0;width:min(220px,64vw);height:44px;z-index:2}.header-search.expanded{position:static}.header-search.expanded input{position:fixed;top:calc(env(safe-area-inset-top) + 12px);left:5vw;right:5vw;width:90vw;z-index:20}.header-search.expanded .search-results{position:fixed;top:calc(env(safe-area-inset-top) + 62px);left:5vw;right:5vw;width:90vw}.drawer{max-height:88dvh;overflow:auto}.drawer-scrim{touch-action:pan-y}}
-@media(min-width:761px){.header-search.expanded input{animation:search-expand .25s var(--spring-standard) both}@keyframes search-expand{from{width:0;opacity:0}to{width:190px;opacity:1}}}
+@media(max-width:760px){.header-search input{position:absolute;right:0;top:0;width:min(220px,64vw);height:44px;z-index:2}.header-search.expanded{position:static}.header-search.expanded input{position:fixed;top:calc(env(safe-area-inset-top) + 12px);left:5vw;right:5vw;width:90vw;z-index:20;transform:scaleX(1);transform-origin:right;opacity:1}.header-search.expanded .search-results{position:fixed;top:calc(env(safe-area-inset-top) + 62px);left:5vw;right:5vw;width:90vw}.drawer{max-height:88dvh;overflow:auto}.drawer-scrim{touch-action:pan-y}}
+@media(min-width:761px){.header-search.expanded input{transform:scaleX(1);opacity:1}}
 
 /* Shared glide geometry and add-to-bag progress */
 .motion-glide-group{position:relative}
