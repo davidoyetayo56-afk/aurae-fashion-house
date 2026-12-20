@@ -91,11 +91,14 @@ export default function StudioPage({ onAdd }) {
             <div className="studio-products">
               {visibleProducts.map((product, index) => {
                 const isWorn = outfit[product.slot] === product.id;
-                return <button key={product.id} type="button" data-product-id={product.id} className={"studio-product" + (selectedId === product.id ? " selected" : "")} onClick={() => chooseProduct(product)} aria-pressed={isWorn}>
-                  <span className={"studio-swatch swatch-" + index} aria-hidden="true"><b>A</b></span>
-                  <span className="studio-product-copy"><small>{product.category.toUpperCase()}</small><strong>{product.name}</strong><em>{product.tagline}</em></span>
-                  <span className={"wear-indicator" + (isWorn ? " worn" : "")} role="switch" aria-checked={isWorn} aria-pressed={isWorn}>{isWorn ? "ON MODEL ✓" : "TRY ON +"}</span><span className={"wishlist-heart studio-heart"+(has(product.id)?" active":"")} role="button" tabIndex={0} aria-label={has(product.id)?"Remove from wishlist":"Add to wishlist"} aria-pressed={has(product.id)} onClick={e=>{e.stopPropagation();toggle(product.id)}} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();toggle(product.id)}}}>♡</span>
-                </button>;
+                return <div key={product.id} data-product-id={product.id} className={"studio-product" + (selectedId === product.id ? " selected" : "")} role="group">
+                  <button className="studio-product-select" type="button" onClick={() => chooseProduct(product)} aria-pressed={isWorn}>
+                    <span className={"studio-swatch swatch-" + index} aria-hidden="true"><b>A</b></span>
+                    <span className="studio-product-copy"><small>{product.category.toUpperCase()}</small><strong>{product.name}</strong><em>{product.tagline}</em></span>
+                    <span className={"wear-indicator" + (isWorn ? " worn" : "")} role="switch" aria-checked={isWorn} aria-pressed={isWorn}>{isWorn ? "ON MODEL ✓" : "TRY ON +"}</span>
+                  </button>
+                  <span className={"wishlist-heart studio-heart"+(has(product.id)?" active":"")} role="button" tabIndex={0} aria-label={has(product.id)?"Remove from wishlist":"Add to wishlist"} aria-pressed={has(product.id)} onClick={()=>toggle(product.id)} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle(product.id)}}}>♡</span>
+                </div>;
               })}
             </div>
           </section>
