@@ -9,9 +9,9 @@ import { useState as useLocalState } from "react";
 const categories = ["All", ...new Set(products.map((item) => item.category))];
 const whatsapp = (message) => "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
 
-export default function StudioPage() {
+export default function StudioPage({ onAdd }) {
   const viewer = useRef(null);
-  const { add } = useCart();
+
   const {has,toggle}=useWishlist();
   const [autoRotate,setAutoRotate]=useLocalState(true);
   const [outfit, setOutfit] = useState(presets[0]?.outfit || {});
@@ -109,7 +109,7 @@ export default function StudioPage() {
               <div>{selected.sizes.map((option) => <button key={option} type="button" className={size === option ? "active" : ""} onClick={() => setSize(option)}>{option}</button>)}</div>
             </div>
             <div className="studio-actions">
-              <button className="studio-add" type="button" onClick={() => { add(selected, size || "One size"); setNotice(selected.name + " added to your bag."); }}>ADD TO BAG <span>＋</span></button>
+              <button className="studio-add" type="button" onClick={() => { onAdd?.(selected, size || "One size"); setNotice(selected.name + " added to your bag."); }}>ADD TO BAG <span>＋</span></button>
               <a className="studio-enquire" href={enquiry} target="_blank" rel="noreferrer">ASK ABOUT THIS PIECE ↗</a>
             </div>
             {notice && <p className="studio-notice" role="status">{notice}</p>}
