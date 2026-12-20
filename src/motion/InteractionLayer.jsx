@@ -46,6 +46,8 @@ export default function InteractionLayer() {
       else img.classList.add("motion-image-failed");
     };
     initGlides();
+    const glideObserver=new MutationObserver(()=>initGlides());
+    glideObserver.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});
     document.addEventListener("click",hapticClick,true);
     document.addEventListener("pointermove",move,{passive:true});
     document.addEventListener("pointerout",leave,{passive:true});
@@ -53,7 +55,7 @@ export default function InteractionLayer() {
     document.addEventListener("pointerout",tiltOut,{passive:true});
     document.addEventListener("load",loaded,true); document.addEventListener("error",loaded,true);
     window.addEventListener("scroll",scroll,{passive:true}); scroll();
-    return () => { cancelAnimationFrame(raf); document.removeEventListener("click",hapticClick,true); document.removeEventListener("pointermove",move); document.removeEventListener("pointerout",leave); document.removeEventListener("pointermove",pointerTilt); document.removeEventListener("pointerout",tiltOut); document.removeEventListener("load",loaded,true); document.removeEventListener("error",loaded,true); window.removeEventListener("scroll",scroll); };
+    return () => { cancelAnimationFrame(raf); glideObserver.disconnect(); document.removeEventListener("click",hapticClick,true); document.removeEventListener("pointermove",move); document.removeEventListener("pointerout",leave); document.removeEventListener("pointermove",pointerTilt); document.removeEventListener("pointerout",tiltOut); document.removeEventListener("load",loaded,true); document.removeEventListener("error",loaded,true); window.removeEventListener("scroll",scroll); };
   }, []);
   return null;
 }
