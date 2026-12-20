@@ -1,11 +1,16 @@
 import { useCart } from "../state/cart.jsx";
+import { useRef } from "react";
 import { HoldConfirmButton } from "../motion/InteractionLayer.jsx";
 
 export default function CartDrawer({ open, onClose }) {
   const { items, setQty, remove, clear, url } = useCart();
+  const drag=useRef(null);
+  const startDrag=e=>{if(window.innerWidth>760)return;drag.current={y:e.clientY,time:performance.now()};};
+  const moveDrag=e=>{if(!drag.current||window.innerWidth>760)return;const dy=Math.max(0,e.clientY-drag.current.y);e.currentTarget.style.transform=`translateY(${Math.min(dy,180)}px)`;};
+  const endDrag=e=>{if(!drag.current)return;const dy=Math.max(0,e.clientY-drag.current.y),dt=Math.max(1,performance.now()-drag.current.time),velocity=dy/dt;drag.current=null;e.currentTarget.style.transform="";if(dy>110||velocity>.65)onClose();};
   return <>
     <button className={"drawer-scrim" + (open ? " visible" : "")} type="button" aria-label="Close shopping bag" tabIndex={open ? 0 : -1} onClick={onClose}/>
-    <aside className={"drawer" + (open ? " open" : "")} role="dialog" aria-modal={open} aria-hidden={!open} aria-label="Shopping bag">
+    <aside className={"drawer" + (open ? " open" : "")} role="dialog" aria-modal={open} aria-hidden={!open} aria-label="Shopping bag" onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={endDrag}>
       <div className="row">
         <h3>YOUR BAG <span className="cart-items-count">({items.reduce((sum,item) => sum + item.qty, 0)})</span></h3>
         <button className="ghost" type="button" onClick={onClose}>CLOSE ×</button>
