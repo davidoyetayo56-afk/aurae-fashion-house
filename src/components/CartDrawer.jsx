@@ -5,7 +5,7 @@ import { HoldConfirmButton } from "../motion/InteractionLayer.jsx";
 export default function CartDrawer({ open, onClose }) {
   const { items, setQty, remove, clear, url } = useCart();
   const drag=useRef(null);
-  const startDrag=e=>{if(window.innerWidth>760)return;drag.current={y:e.clientY,time:performance.now()};try{e.currentTarget.setPointerCapture(e.pointerId)}catch{}};
+  const startDrag=e=>{if(window.innerWidth>760||e.target.closest("button,a,input"))return;const bounds=e.currentTarget.getBoundingClientRect();if(e.clientY-bounds.top>48)return;drag.current={y:e.clientY,time:performance.now()};try{e.currentTarget.setPointerCapture(e.pointerId)}catch{}};
   const moveDrag=e=>{if(!drag.current||window.innerWidth>760)return;const dy=Math.max(0,e.clientY-drag.current.y),resisted=dy<110?dy*.72:79.2+Math.min(72,(dy-110)*.2);e.currentTarget.style.transform=`translateY(${resisted}px)`;};
   const endDrag=e=>{if(!drag.current)return;const dy=Math.max(0,e.clientY-drag.current.y),dt=Math.max(1,performance.now()-drag.current.time),velocity=dy/dt;drag.current=null;e.currentTarget.style.transform="";if(dy>110||velocity>.65)onClose();};
   return <>
